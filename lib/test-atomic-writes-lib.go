@@ -7,6 +7,7 @@ package lib
 import (
 	"os"
 	"os/exec"
+	"path/filepath"
 	"fmt"
 	"flag"
 	"syscall"
@@ -55,6 +56,11 @@ func open_file(path string) (fd int, err error) {
 
 // Create the file in append mode for sequential, atomic writing.
 func open_or_create_file(path string) (fd int, err error) {
+	dir := filepath.Dir(path)
+	if err = os.MkdirAll(dir, 0o755); err != nil {
+		fmt.Printf("create directory %s, error: %v\n", dir, err)
+		return -1, err
+	}
 	fd, err = syscall.Open(path, syscall.O_RDWR | syscall.O_CREAT | syscall.O_APPEND, syscall.S_IREAD | syscall.S_IWRITE )
 	return
 }

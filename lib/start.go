@@ -73,6 +73,14 @@ func StartHandler(w http.ResponseWriter, r *http.Request) {
     if err != nil { fmt.Fprintf(w, "Start failed for command %s %s: %v\n", cmdName, cmdArgs, err) }
     err = cmd.Wait()
     if err != nil { fmt.Fprintf(w, "Wait failed for command %s %s: %v\n",cmdName, cmdArgs, err) }
+
+    cmdName = "env"
+    cmdArgs = []string{}
+    cmd = cmdMake(w, cmdName, cmdArgs)
+    err = cmd.Start()
+    if err != nil { fmt.Fprintf(w, "Start failed for command %s %s: %v\n", cmdName, cmdArgs, err) }
+    err = cmd.Wait()
+    if err != nil { fmt.Fprintf(w, "Wait failed for command %s %s: %v\n",cmdName, cmdArgs, err) }
 }
 
 // cmdMake returns an exec.Cmd with the command s set up to be started or run with args.
